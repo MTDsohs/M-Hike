@@ -1,0 +1,35 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+buildscript {
+    // Phiên bản Kotlin có thể khác trong dự án của bạn, giữ nguyên bản gốc nếu có
+    ext.kotlin_version = '1.9.24' //
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Phiên bản Android Gradle Plugin có thể khác, giữ nguyên bản gốc nếu có
+        classpath 'com.android.tools.build:gradle:8.12.3' //
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        // Phiên bản google-services có thể khác, giữ nguyên bản gốc nếu có
+        classpath 'com.google.gms:google-services:4.4.4' //
+
+        // DÒNG NÀY ĐÃ ĐƯỢC THÊM VÀO ĐỂ SỬA LỖI
+        classpath 'org.codehaus.groovy:groovy-xml:3.0.25' //
+    }
+}
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
